@@ -134,4 +134,28 @@ workButton.addEventListener('click', () => {
     glassOverlay.classList.toggle('active');
 });
 
+// 9. Moving Cards
+
+const cards = document.querySelectorAll('.glass-card');
+let scrollPosition = 0;
+
+window.addEventListener('wheel', (event) => {
+    if (!glassOverlay.classList.contains('active')) return;
+
+    event.preventDefault();
+
+    scrollPosition += event.deltaY * 0.5;
+    scrollPosition = Math.max(-300, Math.min(300, scrollPosition));
+
+    cards.forEach((card, index) => {
+        const t = scrollPosition;
+
+        const x = t * (0.8 + index * 0.2);
+        const y = t * t * (0.002 + index * 0.002);
+
+        card.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+}, { passive: false });
+
 renderer.setSize(window.innerWidth, window.innerHeight);
