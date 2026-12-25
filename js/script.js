@@ -125,4 +125,13 @@ window.addEventListener('resize', () => {
     );
 });
 
+// 8. Press Button
+
+const workButton = document.querySelector('#work-button');
+const glassOverlay = document.querySelector('#glass-overlay');
+
+workButton.addEventListener('click', () => {
+    glassOverlay.classList.toggle('active');
+});
+
 renderer.setSize(window.innerWidth, window.innerHeight);
