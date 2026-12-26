@@ -144,16 +144,19 @@ window.addEventListener('wheel', (event) => {
 
     event.preventDefault();
 
-    scrollPosition += event.deltaY * 0.5;
-    scrollPosition = Math.max(-300, Math.min(300, scrollPosition));
+    scrollPosition += event.deltaY * 1.0;
 
     cards.forEach((card, index) => {
-        const t = scrollPosition;
 
-        const x = t * (0.8 + index * 0.2);
-        const y = t * t * (0.002 + index * 0.002);
+        const angle = scrollPosition * 0.005 + index * (Math.PI * 2 / 3);
+
+        const radius = 350;
+
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
 
         card.style.transform = `translate(${x}px, ${y}px)`;
+
     });
 
 }, { passive: false });
