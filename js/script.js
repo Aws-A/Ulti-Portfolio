@@ -129,9 +129,18 @@ window.addEventListener('resize', () => {
 
 const workButton = document.querySelector('#work-button');
 const glassOverlay = document.querySelector('#glass-overlay');
+const buttonText = workButton.querySelector('span');
 
 workButton.addEventListener('click', () => {
+
     glassOverlay.classList.toggle('active');
+
+    if (glassOverlay.classList.contains('active')) {
+        buttonText.textContent = 'Exit Projects';
+    } else {
+        buttonText.textContent = 'Explore My Work';
+    }
+
 });
 
 // 9. Moving Cards
@@ -162,3 +171,79 @@ window.addEventListener('wheel', (event) => {
 }, { passive: false });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
+
+// 3D Section Scroll Transition
+
+const heroSection = document.querySelector('.hero');
+const aboutSection = document.querySelector('.about');
+const footerSection = document.querySelector('.footer');
+
+window.addEventListener('scroll', () => {
+
+    const progress = Math.min(
+        window.scrollY / window.innerHeight,
+        1
+    );
+
+    // Hero disappears
+    heroSection.style.transform =
+        `scale(${1 - progress * 0.5})`;
+
+    heroSection.style.opacity = 1 - progress;
+
+    // About appears
+    aboutSection.style.transform =
+        `scale(${0.5 + progress * 0.5})`;
+
+    aboutSection.style.opacity = progress;
+
+    // Footer appears
+    const footerTop = footerSection.getBoundingClientRect().top;
+
+    const footerProgress = Math.min(
+        Math.max(
+            (window.innerHeight - footerTop) / footerSection.offsetHeight,
+            0
+        ),
+        1
+    );
+
+    footerSection.style.transform =
+        `scale(${0.8 + footerProgress * 0.2})`;
+
+    footerSection.style.opacity = footerProgress;
+
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const linkedin = document.querySelector('.linkedin');
+  const instagram = document.querySelector('.instagram');
+  const innovi = document.querySelector('.innovi');
+
+  if (linkedin) {
+    linkedin.addEventListener('mouseover', () => {
+      linkedin.src = 'images/linkedin-hover.svg';
+    });
+    linkedin.addEventListener('mouseout', () => {
+      linkedin.src = 'images/linkedin.svg';
+    });
+  }
+
+  if (instagram) {
+    instagram.addEventListener('mouseover', () => {
+      instagram.src = 'images/instagram-hover.svg';
+    });
+    instagram.addEventListener('mouseout', () => {
+      instagram.src = 'images/instagram.svg';
+    });
+  }
+
+  if (innovi) {
+    innovi.addEventListener('mouseover', () => {
+      innovi.src = 'images/innovi-hover.svg';
+    });
+    innovi.addEventListener('mouseout', () => {
+      innovi.src = 'images/innovi.svg';
+    });
+  }
+});

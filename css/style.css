@@ -17,6 +17,33 @@ body {
     font-family: 'Afacad', sans-serif;
 }
 
+h1 {
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 40px;
+    font-weight:500;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 30px;
+    font-weight:500;
+    color: black;
+    margin-bottom: 20px;
+}
+
+h4 {
+    font-size: 22px;
+    font-weight:400;
+    color: #555555;
+    margin-bottom: 20px;
+}
+
 #wave-canvas {
     position: fixed;
     inset: 0;
@@ -40,13 +67,12 @@ nav {
 }
 
 .nav-links {
+    position: fixed;
+    z-index: 5;
     display: flex;
     justify-content: space-evenly;
-    align-items: center;
+    margin-left: 50%;
     width: 40%;
-}
-
-.nav-links {
     font-size: 20px;
     font-weight: 500;
 }
@@ -60,13 +86,9 @@ nav {
     color: #00BFFF;
 }
 
-nav, .hero {
-    position: relative;
-    z-index: 1;
-}
-
 .hero {
     min-height: 100vh;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -76,19 +98,20 @@ nav, .hero {
 
 .hero-content {
     max-width: 800px;
+    opacity: 0;
+    animation: heroAppear 1.5s ease-out forwards;
 }
 
-.hero h1 {
-    font-size: 50px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
 
-.hero h2 {
-    font-size: 40px;
-    font-weight:500;
-    color: #555555;
-    margin-bottom: 20px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .description {
@@ -190,8 +213,10 @@ span {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
 
     font-size: 24px;
     font-weight: 600;
@@ -200,6 +225,26 @@ span {
    transform: translate(0px, 0px);
 
    transition: none;
+}
+
+.glass-card h4 {
+    width: 75%;
+}
+
+.glass-card:hover {
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.7),
+                0 0 30px rgba(0, 191, 255, 0.4);
+}
+
+.glass-card:hover h3 {
+    background: linear-gradient(90deg, #000000, #00BFFF, #000000);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.glass-card:hover h4 {
+    color: #007FAA;
 }
 
 /* First square - top left */
@@ -218,4 +263,93 @@ span {
 .glass-card:nth-child(3) {
     top: 80%;
     left: 65%;
+}
+
+.about {
+    min-height: 100vh;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px;
+}
+
+.areas {
+    margin-top: 5%;
+    margin-left: 20%;
+}
+
+.area {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.area h3 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #007FAA;
+}
+
+.area h3::before {
+    content: "";
+    width: 5px;
+    height: 50px;
+    background: #007FAA;
+}
+
+.area h3:hover,
+.area h3:hover::before {
+    background: linear-gradient(90deg, #000000, #00BFFF, #000000);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.area h3:hover::before {
+    background: #00BFFF;
+}
+
+.hero,
+.about {
+    transition: transform 0.3s ease-out,
+                opacity 0.3s ease-out;
+}
+
+.icon {
+    width: 20%;
+    margin-left: 5%;
+    transition: filter 0.3s ease;
+}
+
+.area h3:hover ~ .icon {
+    filter:  drop-shadow(0 0 10px rgba(0, 191, 255, 0.75));
+}
+
+.footer {
+  display: flex;
+  margin-top: 2%;
+  margin-bottom: 2%;
+}
+
+.footer p {
+  background: linear-gradient(to right, #000000, #00BFFF, #000000);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  margin-left: 10%;
+  width: 200px;
+}
+
+.footer img {
+  width: 5%;
+  margin-left: 10%;
 }
