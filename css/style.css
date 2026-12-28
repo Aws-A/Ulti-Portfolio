@@ -99,18 +99,19 @@ nav {
 .hero-content {
     max-width: 800px;
     opacity: 0;
-    animation: heroAppear 1.5s ease-out forwards;
+    transform-origin: center center;
+    animation: heroAppear 2s ease-out forwards;
 }
 
 @keyframes heroAppear {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: perspective(1000px) translateZ(-500px) scale(0.6);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: perspective(1000px) translateZ(0) scale(1);
     }
 }
 

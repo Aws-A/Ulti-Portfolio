@@ -1,129 +1,97 @@
 
 import * as THREE from 'three';
 
-// 1. Scene
+// Scene
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#FFFFFF');
+scene.background = new THREE.Color('#ffffff');
+scene.fog = new THREE.Fog('#f4fcff', 1, 2);
 
-// 2. Camera
-const camera = new THREE.PerspectiveCamera(
-    45,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    100
-);
+// Camera: above the surface, looking across it
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(-5, -5, -5);
+camera.lookAt(-2, -2, -2);
 
-camera.position.set(0, 0, 12);
-camera.lookAt(0, 0, 0);
-
-// 3. Renderer
+// Renderer
 const renderer = new THREE.WebGLRenderer({
     canvas: document.querySelector('#wave-canvas'),
     antialias: true
 });
-
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-// 4. Lighting
-scene.add(new THREE.AmbientLight('#FFFFFF', 0.80));
+// Lighting: soft fill plus a low side light to carve out the shapes
+scene.add(new THREE.HemisphereLight('#ffffff', 'F7F7F7', 1.7));
 
-const directionalLight = new THREE.DirectionalLight('#FFFFFF', 2.9);
-directionalLight.position.set(-4, 6, 8);
-scene.add(directionalLight);
+const sun = new THREE.DirectionalLight('#ffffff', 1.7);
+sun.position.set(-8, 4, 1);
+scene.add(sun);
 
-// 5. Wave material
+// Material
 const material = new THREE.MeshPhongMaterial({
-    color: '#ffffff',
-    specular: '#FFFFFF',
-    shininess: 65,
-    side: THREE.DoubleSide,
-    flatShading: false
+    color: '#F7F7F7',
+    specular: '#EEEEEE',
+    shininess: 40
 });
 
-// 6. Create subdivided surface
-let geometry;
-let wave;
+// Surface, laid flat (width on X, depth on Z)
+const geometry = new THREE.PlaneGeometry(70, 44, 300, 220);
+geometry.rotateX(-Math.PI / 2);
+geometry.translate(0, 0, -10);
+scene.add(new THREE.Mesh(geometry, material));
 
-function createWave() {
-    if (geometry) geometry.dispose();
+const positions = geometry.attributes.position;
+const base = positions.array.slice(); // original flat grid
 
-    const height = 10.5;
-    const width = height * camera.aspect;
+// Each wave: direction (x, z), wavelength, height, speed
+const waves = [
+    { dx: 0.35, dz: 1.00, length: 6.5, amp: 0.48, speed: 0.90 },
+    { dx: -0.55, dz: 1.00, length: 4.3, amp: 0.22, speed: 1.10 },
+    { dx: 1.00, dz: 0.45, length: 3.1, amp: 0.10, speed: 1.30 },
+    { dx: -1.00, dz: 0.20, length: 1.9, amp: 0.04, speed: 1.70 }
+].map(w => {
+    const len = Math.hypot(w.dx, w.dz);
+    const k = (Math.PI * 2) / w.length;
+    return { ...w, dx: w.dx / len, dz: w.dz / len, k };
+});
 
-    geometry = new THREE.PlaneGeometry(
-        width,
-        height,
-        220,
-        140
-    );
-
-    if (!wave) {
-        wave = new THREE.Mesh(geometry, material);
-        scene.add(wave);
-    } else {
-        wave.geometry = geometry;
-    }
-}
-
-createWave();
-
-// 7. Animate the actual 3D surface
 const clock = new THREE.Clock();
 
 function animate() {
     requestAnimationFrame(animate);
-
     const time = clock.getElapsedTime();
-    const positions = geometry.attributes.position;
 
     for (let i = 0; i < positions.count; i++) {
-        const x = positions.getX(i);
-        const y = positions.getY(i);
+        const x0 = base[i * 3];
+        const z0 = base[i * 3 + 2];
+        let x = x0, y = 0, z = z0;
 
-        const wave1 = Math.sin(
-            x * 0.38 + time * 0.45
-        ) * 0.32;
+        for (const w of waves) {
+            const phase = w.k * (w.dx * x0 + w.dz * z0) - w.speed * time;
+            // Gerstner wave: points bunch toward the peaks, so crests are sharp
+            const pull = w.amp * 0.8 * Math.cos(phase);
+            x += w.dx * pull;
+            z += w.dz * pull;
+            y += w.amp * Math.sin(phase);
+        }
 
-        const wave2 = Math.sin(
-            y * 0.48 - time * 0.35
-        ) * 0.24;
-
-        const wave3 = Math.sin(
-            (x + y) * 0.28 + time * 0.25
-        ) * 0.20;
-
-        const wave4 = Math.cos(
-            (x - y) * 0.22 - time * 0.20
-        ) * 0.15;
-
-        const height = wave1 + wave2 + wave3 + wave4;
-
-        positions.setZ(i, height);
+        positions.setXYZ(i, x, y, z);
     }
 
     positions.needsUpdate = true;
-
-    // Recalculate surface lighting and shadows
     geometry.computeVertexNormals();
-
     renderer.render(scene, camera);
 }
 
-animate();
-
-// 8. Responsive screen
-window.addEventListener('resize', () => {
+// Responsive sizing (also run once at start)
+function resize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+}
+window.addEventListener('resize', resize);
 
-    createWave();
-
-    renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-    );
-});
+resize();
+animate(); 
 
 // 8. Press Button
 
