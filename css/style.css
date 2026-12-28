@@ -280,15 +280,26 @@ span {
 }
 
 .areas {
-    margin-top: 5%;
-    margin-left: 20%;
+    display: grid;
+    grid-template-columns: 1fr 80px;
+    align-items: center;
+    gap: 20px;
+    margin-top: 10%;
+    margin-bottom: 15%;
+
 }
 
 .area {
-    display: flex;
+    display: contents;
     align-items: center;
     text-align: center;
     margin-bottom: 50px;
+}
+
+.area img {
+    grid-column: 2;
+    width: 200%;
+    object-fit: contain;
 }
 
 .area h3 {
@@ -296,6 +307,7 @@ span {
     align-items: center;
     gap: 15px;
     color: #007FAA;
+    grid-column: 1;
 }
 
 .area h3::before {
