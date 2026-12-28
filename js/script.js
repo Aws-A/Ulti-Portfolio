@@ -143,12 +143,13 @@ workButton.addEventListener('click', () => {
 
 });
 
-// 9. Moving Cards
+// 9. Moving Cards - 3D
 
 const cards = document.querySelectorAll('.glass-card');
 let scrollPosition = 0;
 
 window.addEventListener('wheel', (event) => {
+
     if (!glassOverlay.classList.contains('active')) return;
 
     event.preventDefault();
@@ -157,22 +158,29 @@ window.addEventListener('wheel', (event) => {
 
     cards.forEach((card, index) => {
 
-        const angle = scrollPosition * 0.005 + index * (Math.PI * 2 / 3);
+        const angle = scrollPosition * 0.005
+            + index * (Math.PI * 2 / cards.length);
 
         const radius = 350;
 
         const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
+        const y = Math.sin(angle) * radius * 0.5;
+        const z = Math.sin(angle) * 200;
 
-        card.style.transform = `translate(${x}px, ${y}px)`;
+        const scale = 1 + z / 600;
+
+        card.style.transform = `
+            translate3d(${x}px, ${y}px, ${z}px)
+            scale(${scale})
+        `;
+
+        card.style.zIndex = Math.round(z + 300);
 
     });
 
 }, { passive: false });
 
-renderer.setSize(window.innerWidth, window.innerHeight);
-
-// 3D Section Scroll Transition
+// 10. 3D Section Scroll Transition
 
 const heroSection = document.querySelector('.hero');
 const aboutSection = document.querySelector('.about');
