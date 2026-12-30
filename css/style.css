@@ -356,10 +356,10 @@ span {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 600;
   margin-left: 10%;
-  width: 200px;
+  width: 250px;
 }
 
 .footer img {
