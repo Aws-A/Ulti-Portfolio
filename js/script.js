@@ -1,17 +1,27 @@
 
 import * as THREE from 'three';
 
-// Scene
+// 1. Navigation Links Active State
+const navLinks = document.querySelectorAll(".nav-links a");
+const currentPage = window.location.pathname.split("/").pop();
+
+navLinks.forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+    }
+});
+
+// 2. Scene
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#ffffff');
 scene.fog = new THREE.Fog('#f4fcff', 1, 2);
 
-// Camera: above the surface, looking across it
+// 3. Camera: above the surface, looking across it
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(-5, -5, -5);
 camera.lookAt(-2, -2, -2);
 
-// Renderer
+// 4. Renderer
 const renderer = new THREE.WebGLRenderer({
     canvas: document.querySelector('#wave-canvas'),
     antialias: true
@@ -19,21 +29,21 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-// Lighting: soft fill plus a low side light to carve out the shapes
+// 5. Lighting: soft fill plus a low side light to carve out the shapes
 scene.add(new THREE.HemisphereLight('#ffffff', 'F7F7F7', 1.7));
 
 const sun = new THREE.DirectionalLight('#ffffff', 1.7);
 sun.position.set(-8, 4, 1);
 scene.add(sun);
 
-// Material
+// 6. Material
 const material = new THREE.MeshPhongMaterial({
     color: '#F7F7F7',
     specular: '#EEEEEE',
     shininess: 40
 });
 
-// Surface, laid flat (width on X, depth on Z)
+// 7. Surface, laid flat (width on X, depth on Z)
 const geometry = new THREE.PlaneGeometry(70, 44, 300, 220);
 geometry.rotateX(-Math.PI / 2);
 geometry.translate(0, 0, -10);
@@ -42,7 +52,7 @@ scene.add(new THREE.Mesh(geometry, material));
 const positions = geometry.attributes.position;
 const base = positions.array.slice(); // original flat grid
 
-// Each wave: direction (x, z), wavelength, height, speed
+// 8. Each wave: direction (x, z), wavelength, height, speed
 const waves = [
     { dx: 0.35, dz: 1.00, length: 6.5, amp: 0.48, speed: 0.90 },
     { dx: -0.55, dz: 1.00, length: 4.3, amp: 0.22, speed: 1.10 },
@@ -82,7 +92,7 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-// Responsive sizing (also run once at start)
+// 9. Responsive sizing (also run once at start)
 function resize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -93,7 +103,7 @@ window.addEventListener('resize', resize);
 resize();
 animate(); 
 
-// 8. Press Button
+// 10. Press Button
 
 const workButton = document.querySelector('#work-button');
 const glassOverlay = document.querySelector('#glass-overlay');
@@ -111,7 +121,7 @@ workButton.addEventListener('click', () => {
 
 });
 
-// 9. Moving Cards - 3D
+// 11. Moving Cards - 3D
 
 const cards = document.querySelectorAll('.glass-card');
 let scrollPosition = 0;
@@ -148,7 +158,7 @@ window.addEventListener('wheel', (event) => {
 
 }, { passive: false });
 
-// 10. 3D Section Scroll Transition
+// 12. 3D Section Scroll Transition
 
 const heroSection = document.querySelector('.hero');
 const aboutSection = document.querySelector('.about');
@@ -223,3 +233,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// 13. Wrapped in a function so its names can't clash with your other code.
+(() => {
+  const groups = document.querySelectorAll('.skills');
+
+  // Draw each line from one star's center to the next.
+  function starCenter(item, index) {
+    const x = [item.offsetWidth - 3, 3, item.offsetWidth / 2][index];
+    return [item.offsetLeft + x, item.offsetTop + 7];
+  }
+
+  function drawLines(group) {
+    const items = group.querySelectorAll('h4');
+    items.forEach((item, i) => {
+      if (!items[i + 1]) return;
+      const [x1, y1] = starCenter(item, i);
+      const [x2, y2] = starCenter(items[i + 1], i + 1);
+      item.style.setProperty('--len', Math.hypot(x2 - x1, y2 - y1) + 'px');
+      item.style.setProperty('--angle', Math.atan2(y2 - y1, x2 - x1) + 'rad');
+    });
+  }
+
+  const redraw = () => groups.forEach(drawLines);
+  window.addEventListener('resize', redraw);
+  document.fonts.ready.then(redraw);
+  redraw();
+
+  // Each group starts when you scroll to it.
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle('play', isIntersecting);
+      target.classList.toggle('waiting', !isIntersecting);
+    });
+  }, { threshold: 0.3 });
+
+  groups.forEach(group => {
+    group.classList.add('waiting');
+    watcher.observe(group);
+  });
+})();

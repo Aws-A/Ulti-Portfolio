@@ -86,6 +86,10 @@ nav {
     color: #00BFFF;
 }
 
+.nav-links a.active {
+    color: #007FAA;
+}
+
 .hero {
     min-height: 100vh;
     z-index: 2;
@@ -342,7 +346,268 @@ span {
 }
 
 .area h3:hover ~ .icon {
-    filter:  drop-shadow(0 0 10px rgba(0, 191, 255, 0.75));
+    filter:  drop-shadow(0 0 10px rgba(0, 191, 255, 0.95));
+}
+
+.areas-skills {
+    margin-top: 0%;
+    margin-bottom: 15%;
+    display: grid;
+    grid-template-columns: 1fr;   /* one group per row */
+    gap: 80px;
+}
+
+.areas-skills h3 {
+     white-space: nowrap
+}
+
+.areas-skills h4 {
+     white-space: nowrap;
+     color: #05A8DF;
+     font-weight: 500;
+}
+
+.skills-engineering h3 {
+    margin-left: -400%;
+}
+
+.skills-business h3 {
+    margin-left: 250%;
+}
+
+.skills-ux h3 {
+    margin-left: 0%;
+}
+
+.skills-development h3 {
+    margin-left: 200%;
+}
+
+.skills-management h3 {
+    margin-left: -400%;
+}
+
+.areas-skills {
+  margin-top: 10%;
+  margin-bottom: 15%;
+  display: grid;
+  grid-template-columns: 1fr;   /* one group per row */
+  gap: 80px;
+}
+
+/* the % positions below are measured from this 200px column */
+.skills { width: 200px; margin: 0 auto; }
+
+.skills h4 {
+  position: relative;
+  width: max-content;
+  min-height: 22px;
+  margin-bottom: 0;
+  line-height: 22px;
+}
+
+/* ---- your positions ---- */
+.skills :is(.eng1) {
+  --i: 0;
+  margin-top: 20%;
+  margin-left: -250%;
+  padding-right: 30px;          /* text, then star */
+}
+
+.skills :is(.bus1) {
+  --i: 0;
+  margin-top: 20%;
+  margin-left: 150%;
+  padding-right: 50px;          /* text, then star */
+}
+
+.skills :is(.ux1) {
+  --i: 0;
+  margin-top: 15%;
+  margin-left: -200%;
+  padding-right: 30px;          /* text, then star */
+}
+
+.skills :is(.dev1) {
+  --i: 0;
+  margin-top: 15%;
+  margin-left: 100%;
+  padding-right: 75px;          /* text, then star */
+}
+
+.skills :is(.mgmt1) {
+  --i: 0;
+  margin-top: 15%;
+  margin-left: -50%;
+  padding-right: 30px;          /* text, then star */
+}
+
+.skills :is(.eng2) {
+  --i: 1;
+  margin-top: 75%;
+  margin-left: 150%;
+  padding-left: 30px;           /* star, then text */
+}
+
+.skills :is(.bus2) {
+  --i: 1;
+  margin-top: 75%;
+  margin-left: 0%;
+  padding-left: 50px;           /* star, then text */
+}
+
+.skills :is(.ux2) {
+  --i: 1;
+  margin-top: 75%;
+  margin-left: 75%;
+  padding-left: 30px;           /* star, then text */
+}
+
+.skills :is(.dev2) {
+  --i: 1;
+  margin-top: 75%;
+  margin-left: -200%;
+  padding-left: 100px;           /* star, then text */
+}
+
+.skills :is(.mgmt2) {
+  --i: 1;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 150%;
+  padding-top: 28px;            /* star above text */
+  text-align: center;
+}
+
+.skills :is(.eng3) {
+  --i: 2;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 0%;
+  padding-top: 30px;            /* star above text */
+  text-align: center;
+}
+
+.skills :is(.bus3) {
+  --i: 2;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 0%;
+  padding-top: 30px;            /* star above text */
+  text-align: center;
+}
+
+.skills :is(.ux3) {
+  --i: 2;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 0%;
+  padding-top: 30px;            /* star above text */
+  text-align: center;
+}
+
+.skills :is(.dev3) {
+  --i: 2;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 0%;
+  padding-top: 30px;            /* star above text */
+  text-align: center;
+}
+
+.skills :is(.mgmt3) {
+  --i: 2;
+  width: auto;                  /* fills the column, so it sits in the center */
+  margin-top: 75%;
+  margin-left: 00%;
+  padding-top: 30px;            /* star above text */
+  text-align: center;
+}
+
+/* Star position inside each h4 */
+.skills h4:nth-of-type(1) { --x: calc(100% - 3px); }
+.skills h4:nth-of-type(2) { --x: 3px; }
+.skills h4:nth-of-type(3) { --x: 50%; }
+
+.skills h4::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--x) - 3px);
+    top: 4px;
+    width: 6px;
+    height: 6px;
+    z-index: 1;
+
+    background: #00BFFF;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 3px #00BFFF,
+        0 0 6px #00BFFF,
+        0 0 10px rgba(0, 191, 255, 0.5);
+}
+
+.skills h4:not(:last-of-type)::after {
+    content: "";
+    position: absolute;
+    left: var(--x);
+    top: 7px;
+    width: var(--len, 0);
+    height: 1px;
+    background: rgba(0, 191, 255, 0.6);
+    box-shadow: 0 0 4px rgba(0, 191, 255, 0.5);
+    transform-origin: left center;
+    transform: rotate(var(--angle, 0rad));
+}
+
+/* ---- order: star + text, line, next star + text, line, last ---- */
+.skills h4 { --delay: calc(var(--i) * 1.2s); }
+
+.skills.waiting h4 { color: transparent; }
+.skills.waiting h4::before,
+.skills.waiting h4::after { opacity: 0; }
+
+.skills.play h4         { animation: text-in .6s var(--delay) both; }
+.skills.play h4::before {
+  animation: star-in .5s var(--delay) both,
+             twinkle 2s calc(var(--delay) + .5s) ease-in-out infinite;
+}
+.skills.play h4::after  { animation: beam .7s calc(var(--delay) + .5s) ease-in-out both; }
+
+@keyframes text-in { from { color: transparent; } }
+@keyframes star-in { from { opacity: 0; transform: scale(0) rotate(-90deg); } }
+@keyframes twinkle {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+        box-shadow:
+            0 0 5px #00BFFF,
+            0 0 10px #00BFFF,
+            0 0 15px rgba(0, 191, 255, 0.6);
+    }
+}
+@keyframes beam {
+  from { opacity: 0; transform: rotate(var(--angle)) scaleX(0); }
+  1%   { opacity: 1; }
+}
+
+/* smaller screens: left, right, center without going off the page */
+@media (max-width: 1250px) {
+  .skills { width: 100%; }
+  .skills :is(.eng1, .bus1, .ux1, .dev1, .mgmt1) { margin: 30px auto 0 0; }
+  .skills :is(.eng2, .bus2, .ux2, .dev2, .mgmt2) { margin: 150px 0 0 auto; }
+  .skills :is(.eng3, .bus3, .ux3, .dev3, .mgmt3) { margin-top: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills.play h4,
+  .skills.play h4::before,
+  .skills.play h4::after { animation: none; }
 }
 
 .footer {
@@ -365,4 +630,8 @@ span {
 .footer img {
   width: 5%;
   margin-left: 10%;
+}
+
+.footer img:hover {
+  filter:  drop-shadow(0 0 10px rgba(0, 191, 255, 0.95));
 }
